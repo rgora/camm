@@ -439,7 +439,24 @@ fig.colorbar(image, ax=axes.ravel().tolist(), shrink=0.8,
              label=&quot;Signed potential error (hartree/e)&quot;)
 fig.suptitle(f&quot;Water at z = {height:g} bohr | cumulative expansion ranks&quot;)
 plt.show()</pre></details>
-<a href="figure35.png"><img alt="Water errors by rank" src="figure35.png"></a>
+<style>
+#error-grid:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .5rem;text-align:center;font-size:clamp(.72rem,2vw,1rem)}
+#error-grid canvas{display:block;width:100%;border:1px solid #cad6d5;margin:.3rem 0}
+#lock-scale{width:auto}.scale-labels{display:flex;justify-content:space-between;font-size:.85rem}
+#water-bar{height:.8rem;background:linear-gradient(to right,#144b8c,white,#af1828)}
+</style>
+<aside>
+<label for="plane-height"><strong>Height above the molecular plane · <output id="plane-value">2.0</output> bohr</strong></label>
+<input id="plane-height" type="range" min="5" max="120" step="1" value="20">
+<div class="scale-labels"><span>0.5 bohr</span><span>12.0 bohr</span></div>
+<label><input id="lock-scale" type="checkbox"> Lock the current colour scale across heights</label>
+<p id="plane-message" aria-live="polite"></p>
+<div id="water-bar"></div><div class="scale-labels"><span id="negative"></span><span>0</span><span id="positive"></span></div>
+<p>Signed error in hartree/e. Blue indicates underestimation and red overestimation. All nine maps share one scale. Each axis runs from −5 to +5 bohr, with x increasing to the right and y upwards. Circles mark the nuclei.</p>
+<div id="error-grid" hidden></div></aside>
+<div id="static-water"><a href="figure35.png"><img alt="Water errors by rank" src="figure35.png"></a></div>
+<p>Compare 2.0 and 3.0 bohr. In which rows does adding quadrupoles reduce the RMS? Follow the changes near the oxygen atom as you move between these heights.</p>
+<script src="planes.js"></script><script src="water.js"></script>
 <p><strong>Reading the first column.</strong> Water is neutral, so its one-centre charge gives zero potential and the first map shows the negative of the reference potential. In CAMM and DMA, the atomic charges sum to zero but occupy different positions. They already produce a dipole field. Follow the regions around O and H across each row: does a smaller RMS error also imply a smaller error at every point?</p>
 
 <h3 id="At-what-height-do-the-quadrupoles-help?">At what height do the quadrupoles help?<a class="anchor-link" href="#At-what-height-do-the-quadrupoles-help?">&#182;</a></h3><p>Keep the same $101\times101$ points in the $xy$ plane ($-5$ to $+5$ bohr on each axis) and change only their height $z$ above the nuclear plane. Each point on the following curves summarizes an entire map: $\mathrm{RMS}_L(z)=\sqrt{\sum_i[V_L(i)-V_{\rm density}(i)]^2/N}$, where $N$ is the number of grid points. Read the upper panels for the size of the error. In the lower panel a ratio below one means that adding quadrupoles improves the RMS. The scan covers 0.5–12 bohr in steps of 0.1 bohr. We refine each detected crossing by recalculating the potential on intermediate planes.</p>
